@@ -41,7 +41,14 @@ document.querySelectorAll(".loadmap").forEach((b) =>
     let id = b.dataset.map,
       st = document.getElementById("status-" + id),
       el = document.getElementById("canvas-" + id);
-    if (active[id]) return;
+    if (active[id]) {
+      el.hidden = !el.hidden;
+      st.hidden = el.hidden;
+      b.setAttribute("aria-expanded", String(!el.hidden));
+      b.textContent = el.hidden ? "Mostra tutti i pin" : "Nascondi i pin";
+      if (!el.hidden) active[id].invalidateSize();
+      return;
+    }
     b.disabled = true;
     b.textContent = "Caricamento…";
     st.textContent = "Ricerca dei luoghi sulla mappa…";
@@ -67,27 +74,9 @@ document.querySelectorAll(".loadmap").forEach((b) =>
             html: String(i + 1),
             iconSize: [27, 27],
           });
-          let a = document.createElement("a");
-          a.textContent = "Apri luogo su Google Maps ↗";
-          a.href =
-            "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(p.q);
-          a.target = "_blank";
-          let pop = document.createElement("div");
-          let t = document.createElement("strong");
-          t.textContent = p.n;
-          let aa = document.createElement("a");
-          aa.textContent = "Apri in Apple Mappe ↗";
-          aa.href =
-            "https://maps.apple.com/search?query=" + encodeURIComponent(p.q);
-          aa.target = "_blank";
-          pop.append(
-            t,
-            document.createElement("br"),
-            a,
-            document.createElement("br"),
-            aa,
-          );
+          const pop = document.createElement("a");
+          pop.href = "#poi-" + k;
+          pop.textContent = p.n + " · Vai alla scheda";
           L.marker(xy, { icon: ico }).addTo(m).bindPopup(pop);
           m.fitBounds(bounds, { padding: [22, 22], maxZoom: 16 });
         } catch (e) {
@@ -99,9 +88,11 @@ document.querySelectorAll(".loadmap").forEach((b) =>
           miss.length +
           " luoghi: " +
           miss.join(", ") +
-          ". Usate i collegamenti sotto. Posizioni da verificare."
+          ". Usate le schede dei luoghi. Posizioni da verificare."
         : "Posizioni geocodificate automaticamente: verificate l’indirizzo su Maps prima di partire.";
-      b.textContent = "Mappa caricata";
+      b.textContent = "Nascondi i pin";
+      b.disabled = false;
+      b.setAttribute("aria-expanded", String(bounds.length > 0));
       if (!bounds.length) {
         m.remove();
         el.hidden = true;
@@ -111,7 +102,7 @@ document.querySelectorAll(".loadmap").forEach((b) =>
       }
     } catch (e) {
       st.textContent =
-        "Mappa online non disponibile. Usate i percorsi e i collegamenti alle due app qui sotto.";
+        "Mappa online non disponibile. Usate le schede dei luoghi o le tratte.";
       el.hidden = true;
       b.disabled = false;
       b.textContent = "Riprova mappa";

@@ -57,14 +57,26 @@ for key, legs in routes.items():
         previous = stops[-1]
         title = " → ".join(escape(places[k]["n"]) for k in stops)
         pair = buttons(mode, stops)
-        if i == 1:
-            page = page.replace(f"<!--quick-{key}-->", pair)
         cards.append(f'<div class="route-card"><strong>{i} · {title}</strong>'
                      f'<small>{modes[mode]}</small>{pair}</div>')
     note = f'<p>{notes[key]}</p>' if key in notes else ""
     grid = '<div class="route-grid">' + "\n".join(cards) + "</div>"
     page = page.replace(f"<!--routes-{key}-->", note + grid)
 
+extras = []
+for key, place in places.items():
+    if f'id="poi-{key}"' in page:
+        continue
+    query = quote(place["q"])
+    extras.append(
+        f'<div class="pin-row" id="poi-{key}"><strong>{escape(place["n"])}</strong>'
+        f'<div class="app-pair"><a class="app-btn google" target="_blank" rel="noopener" '
+        f'href="https://www.google.com/maps/search/?api=1&amp;query={query}">Google Maps</a>'
+        f'<a class="app-btn apple" target="_blank" rel="noopener" '
+        f'href="https://maps.apple.com/search?query={query}">Apple Mappe</a></div></div>'
+    )
+page = page.replace("<!--extra-places-->", '<details class="transfers">'
+                    '<summary>Alloggio e trasporti</summary>' + "\n".join(extras) + '</details>')
 assert "<!--routes-" not in page and "<!--quick-" not in page
 (root / "index.html").write_text(page, encoding="utf8")
 (root / "assets/js/data.js").write_text(

@@ -8,6 +8,9 @@ from xml.etree import ElementTree
 ids, anchors, images, directions = set(), set(), [], []
 
 
+searches = {"www.google.com": [], "maps.apple.com": []}
+
+
 class Guide(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -24,17 +27,23 @@ class Guide(HTMLParser):
             anchors.add(url[1:])
         elif not urlsplit(url).scheme:
             assert Path(url).is_file(), url
+        elif (urlsplit(url).hostname, urlsplit(url).path) in (("www.google.com", "/maps/search/"), ("maps.apple.com", "/search")):
+            parsed = urlsplit(url)
+            searches[parsed.hostname].append(parse_qs(parsed.query)["query"][0])
         elif urlsplit(url).path in ("/maps/dir/", "/directions"):
             directions.append(urlsplit(url))
 
 
 Guide().feed(Path("index.html").read_text())
 assert not anchors - ids, anchors - ids
-assert len(images) == 56 and all(Path(p).stat().st_size for p in images)
+assert images.count("assets/images/bakkano.jpg") == 2 and len(images) == 58 and all(Path(p).stat().st_size for p in images)
 ElementTree.parse("assets/images/theatro.svg")
 places = json.loads(Path("data/places.json").read_text())
 routes = json.loads(Path("data/routes.json").read_text())
-legs = [v[0] for v in routes.values()] + sum(routes.values(), [])
+for queries in searches.values():
+    assert sorted(queries) == sorted({p["q"] for p in places.values()})
+assert all("poi-" + k in ids for k in places)
+legs = sum(routes.values(), [])
 assert len(directions) == 2 * len(legs)
 for leg, google, apple in zip(legs, directions[::2], directions[1::2]):
     mode, *keys = leg.split()
