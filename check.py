@@ -45,10 +45,13 @@ routes = json.loads(Path("data/routes.json").read_text())
 for queries in searches.values():
     assert sorted(queries) == sorted({p["q"] for p in places.values()})
 assert all("poi-" + k in ids for k in places)
+day = page.split('<section id="mar">')[1].split('</section>')[0]
+assert day.count('class="itinerary"') == 2
+assert day.index('id="poi-gib"') < day.index('Itinerario mattina') < day.index('>Pranzo<')
+assert day.index('id="poi-larios"') < day.index('Itinerario pomeriggio')
+assert routes["map-morning"][0].endswith(" gib") and routes["map-afternoon"][0].startswith("walking gib ")
 legs = []
 for key, items in routes.items():
-    if key == "map-day":
-        legs.append("walking home aranda market plaza cat roman alc gib ref beach farola muelle larios")
     if key in ("map-b", "map-c"):
         items = sorted(items, key=lambda x: not x.startswith(("walking nerjabus balcon", "walking banos pedre")))
     legs.extend(items)
@@ -62,8 +65,7 @@ for leg, google, apple in zip(legs, directions[::2], directions[1::2]):
     assert apple.hostname == "maps.apple.com"
     assert g["travelmode"] == a["mode"] == [mode]
     via = g["waypoints"][0].split("|") if "waypoints" in g else []
-    google_keys = keys if len(keys) <= 11 else [k for k in keys if k not in ("plaza", "ref")]
     assert len(via) <= 9
-    assert g["origin"] + via + g["destination"] == [places[k]["q"] for k in google_keys]
+    assert g["origin"] + via + g["destination"] == expected
     assert a["source"] + a.get("waypoint", []) + a["destination"] == expected
 print(len(images), "immagini,", len(set(images)), "file,", len(legs), "coppie di link")

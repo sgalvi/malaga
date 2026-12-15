@@ -2,11 +2,11 @@
   "map-mon": [
     "walking home fabrica morris bakkano home"
   ],
-  "map-day": [
-    "walking home aranda market plaza cat",
-    "walking cat roman alc gib",
-    "walking gib ref beach farola",
-    "walking farola muelle larios"
+  "map-morning": [
+    "walking home aranda market plaza cat roman alc gib"
+  ],
+  "map-afternoon": [
+    "walking gib ref beach farola muelle larios"
   ],
   "map-night": [
     "walking home tranca garrison gold home"

@@ -24,14 +24,13 @@ notes = {
 }
 
 
-def buttons(mode, stops, google_stops=None):
+def buttons(mode, stops):
     start, *via, end = [places[k]["q"] for k in stops]
     google = dict(api=1, origin=start, destination=end, travelmode=mode)
-    google_via = [places[k]["q"] for k in google_stops[1:-1]] if google_stops else via
     apple = dict(source=start, destination=end, mode=mode)
     if via:
-        assert len(google_via) <= 9 and mode == "walking"
-        google["waypoints"] = "|".join(google_via)
+        assert len(via) <= 9 and mode == "walking"
+        google["waypoints"] = "|".join(via)
         apple["waypoint"] = via
     urls = [
         ("google", "Google Maps", "https://www.google.com/maps/dir/?" + urlencode(google)),
@@ -49,7 +48,8 @@ def buttons(mode, stops, google_stops=None):
 page = (root / "src/guide.html").read_text(encoding="utf8")
 titles = {
     "map-mon": "Giro dei tre pub",
-    "map-day": "Dal centro al mare",
+    "map-morning": "Itinerario mattina",
+    "map-afternoon": "Itinerario pomeriggio",
     "map-night": "Tapas, pub e Sala Gold",
     "map-a": "Caminito del Rey",
     "map-b": "Nerja e Frigiliana",
@@ -59,11 +59,11 @@ titles = {
 }
 
 
-def card(mode, stops, heading=None, google_stops=None):
+def card(mode, stops):
     line = " → ".join(escape(places[k]["n"]) for k in stops)
-    title = heading or modes[mode]
+    title = modes[mode]
     return (f'<div class="route-card"><strong>{title}</strong>'
-            f'<small>{line}</small>{buttons(mode, stops, google_stops)}</div>')
+            f'<small>{line}</small>{buttons(mode, stops)}</div>')
 
 
 def group(heading, items):
@@ -75,19 +75,7 @@ for key, legs in routes.items():
     parts = [leg.split() for leg in legs]
     cards = [card(mode, stops) for mode, *stops in parts]
     note = f'<p class="muted">{notes[key]}</p>' if key in notes else ""
-    if key == "map-day":
-        full = [parts[0][1]]
-        for mode, start, *rest in parts:
-            assert mode == "walking" and start == full[-1]
-            full.extend(rest)
-        compact = [k for k in full if k not in ("plaza", "ref")]
-        content = card("walking", full, "A piedi · 13 punti", compact)
-        content += ('<p class="muted">Apple Mappe riceve tutti i 13 punti. '
-                    'Google Maps apre il giro senza le soste in Plaza de la Constitución '
-                    'e al Refectorium. Per includerle o se il browser salta delle tappe, '
-                    'usa i quattro tratti in ordine.</p>')
-        content += group("Tutte le 13 tappe in quattro tratti", cards)
-    elif key in ("map-b", "map-c"):
+    if key in ("map-b", "map-c"):
         walk = 4 if key == "map-b" else 1
         content = cards[walk] + group("Trasferimenti di andata e ritorno", cards[:walk] + cards[walk+1:])
     elif key == "map-a":

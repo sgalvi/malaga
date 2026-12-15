@@ -16,6 +16,6 @@ Dalla cartella del progetto con Python 3.9 o successivo esegui `python3 build.py
 
 - [x] Separare risorse, contenuti e dati mantenendo l'apertura locale.
 - [x] Eliminare le dipendenze remote per le immagini e verificare i riferimenti.
-- [x] Generare percorsi e collegamenti rapidi per entrambe le app. Martedì il link Apple include 13 punti. Il link Google omette Plaza de la Constitución e il Refectorium per rispettare il limite di nove soste. I quattro tratti includono tutto anche sui browser mobili. Ogni trasferimento con mezzi ha un link separato.
+- [x] Generare percorsi e collegamenti rapidi per entrambe le app. Martedì i due itinerari a piedi si raccordano al Castillo de Gibralfaro. Entrambe le app ricevono le stesse tappe. Ogni trasferimento con mezzi ha un link separato.
 - [ ] Sostituire l'illustrazione del Theatro con una foto verificata. Fonte originaria non scaricabile durante la revisione [Citas en la web](https://citasenlaweb.com/wp-content/uploads/2021/11/theatro-club-en-m%C3%A1laga.jpg).
 - [ ] Provare su iPhone e Android le destinazioni effettive e le soste, soprattutto la salita a Gibralfaro. Verificare navetta del Caminito, bus per Frigiliana e prima C1 del 24 con i gestori. La guida non garantisce coincidenze.
