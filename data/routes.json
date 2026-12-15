@@ -1,0 +1,10 @@
+{
+  "map-mon": ["walking home fabrica morris", "walking morris home"],
+  "map-day": ["walking home aranda market plaza cat", "walking cat roman alc gib", "walking gib ref beach farola", "walking farola muelle larios"],
+  "map-night": ["walking tranca garrison gold", "walking gold home"],
+  "map-a": ["walking home train", "transit train chorro", "transit chorro kiosko", "walking kiosko caminito", "transit chorro train", "walking train home"],
+  "map-b": ["walking home bus", "transit bus nerjabus", "transit nerjabus frigi", "transit frigi nerjabus", "walking nerjabus balcon calahonda", "walking calahonda nerjabus", "transit nerjabus bus", "walking bus home"],
+  "map-c": ["transit alameda banos", "walking banos pedre cabra palo tintero", "transit tintero alameda"],
+  "map-wed": ["walking orellana joyce zz", "walking zz home"],
+  "map-thu": ["driving home airport", "walking home train", "transit train airport"]
+}
