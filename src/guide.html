@@ -37,65 +37,51 @@
         <div class="date">NAVIGAZIONE RAPIDA</div>
         <h2>Mappe e itinerari</h2>
         <p>
-          Scegli una giornata per vedere i pin e le tratte. Per raggiungere un
-          singolo luogo usa i pulsanti nella sua scheda.
+          Scegli il giro e aprilo in Google Maps o Apple Mappe. Per le
+          escursioni con cambi di mezzo trovi i trasferimenti separati.
         </p>
         <div class="quick-grid">
           <div class="quick-wrap">
             <a class="quick-item" href="#map-mon"
-              >Lunedì · pub<small>4 luoghi · itinerari e pin</small></a
+              >Lunedì · pub<small>Apri itinerario ↓</small></a
             >
           </div>
           <div class="quick-wrap">
             <a class="quick-item" href="#map-day"
-              >Martedì · giorno<small>15 luoghi · itinerari e pin</small></a
+              >Martedì · giorno<small>Apri itinerario ↓</small></a
             >
           </div>
           <div class="quick-wrap">
             <a class="quick-item" href="#map-night"
-              >Martedì · notte<small>10 luoghi · itinerari e pin</small></a
+              >Martedì · notte<small>Apri itinerario ↓</small></a
             >
           </div>
           <div class="quick-wrap">
             <a class="quick-item" href="#map-a"
-              >Mercoledì · Caminito<small>5 luoghi · itinerari e pin</small></a
+              >Mercoledì · Caminito<small>Apri itinerario ↓</small></a
             >
           </div>
           <div class="quick-wrap">
             <a class="quick-item" href="#map-b"
-              >Mercoledì · Nerja<small>7 luoghi · itinerari e pin</small></a
+              >Mercoledì · Nerja<small>Apri itinerario ↓</small></a
             >
           </div>
           <div class="quick-wrap">
             <a class="quick-item" href="#map-c"
-              >Mercoledì · mare<small>6 luoghi · itinerari e pin</small></a
+              >Mercoledì · mare<small>Apri itinerario ↓</small></a
             >
           </div>
           <div class="quick-wrap">
             <a class="quick-item" href="#map-wed"
-              >Mercoledì · notte<small>10 luoghi · itinerari e pin</small></a
+              >Mercoledì · notte<small>Apri itinerario ↓</small></a
             >
           </div>
           <div class="quick-wrap">
             <a class="quick-item" href="#map-thu"
-              >Giovedì · aeroporto<small>3 luoghi · itinerari e pin</small></a
+              >Giovedì · aeroporto<small>Apri itinerario ↓</small></a
             >
           </div>
         </div>
-        <p class="muted">
-          Per salvare tutti i segnaposti nel tuo account Google, usa il
-          <a download href="data/luoghi.csv">CSV dei luoghi</a> e importalo da
-          computer in Google My Maps (scegli la colonna Indirizzo per
-          localizzare i luoghi e Nome come titolo). I pin verranno geocodificati
-          da Google: controlla i risultati. Non è una mappa già pubblicata.
-        </p>
-        <a
-          class="app-btn google"
-          href="https://www.google.com/mymaps"
-          rel="noopener"
-          target="_blank"
-          >Apri Google My Maps</a
-        >
         <!--extra-places-->
       </section>
       <div class="quick">
@@ -266,16 +252,11 @@
             </div>
           </article>
         </div>
-        <div class="mapbox" id="map-mon">
-          <button class="loadmap" data-map="map-mon" type="button">
-            Mostra tutti i pin
-          </button>
+        <div class="itinerary" id="map-mon">
           <p class="muted">
             Budget indicativo: 10–20 € a persona. Gli orari sono ordinari, da
             ricontrollare sotto Natale.
           </p>
-          <div class="mapcanvas" hidden="" id="canvas-map-mon"></div>
-          <div aria-live="polite" class="mapstatus" id="status-map-mon"></div>
           <!--routes-map-mon-->
         </div>
       </section>
@@ -959,17 +940,12 @@
             </div>
           </article>
         </div>
-        <div class="mapbox" id="map-day">
-          <button class="loadmap" data-map="map-day" type="button">
-            Mostra tutti i pin
-          </button>
+        <div class="itinerary" id="map-day">
           <p class="muted">
             Il percorso completo calcolato con sosta al Refectorium è circa 10,5
             km, 2 h 10 di cammino effettivo, escluse le visite. Potete
             accorciarlo.
           </p>
-          <div class="mapcanvas" hidden="" id="canvas-map-day"></div>
-          <div aria-live="polite" class="mapstatus" id="status-map-day"></div>
           <!--routes-map-day-->
         </div>
       </section>
@@ -1453,15 +1429,10 @@
             >
           </p>
         </div>
-        <div class="mapbox" id="map-night">
-          <button class="loadmap" data-map="map-night" type="button">
-            Mostra tutti i pin
-          </button>
+        <div class="itinerary" id="map-night">
           <p class="muted">
             Tutti i locali sono alternative: non è necessario visitarli tutti.
           </p>
-          <div class="mapcanvas" hidden="" id="canvas-map-night"></div>
-          <div aria-live="polite" class="mapstatus" id="status-map-night"></div>
           <!--routes-map-night-->
         </div>
       </section>
@@ -1825,12 +1796,7 @@
               >Tour con transfer ↗</a
             >
           </p>
-          <div class="mapbox" id="map-a">
-            <button class="loadmap" data-map="map-a" type="button">
-              Mostra tutti i pin
-            </button>
-            <div class="mapcanvas" hidden="" id="canvas-map-a"></div>
-            <div aria-live="polite" class="mapstatus" id="status-map-a"></div>
+          <div class="itinerary" id="map-a">
             <!--routes-map-a-->
           </div>
         </details>
@@ -2167,12 +2133,7 @@
               >Stima Uber ↗</a
             >
           </p>
-          <div class="mapbox" id="map-b">
-            <button class="loadmap" data-map="map-b" type="button">
-              Mostra tutti i pin
-            </button>
-            <div class="mapcanvas" hidden="" id="canvas-map-b"></div>
-            <div aria-live="polite" class="mapstatus" id="status-map-b"></div>
+          <div class="itinerary" id="map-b">
             <!--routes-map-b-->
           </div>
         </details>
@@ -2488,12 +2449,7 @@
               >EMT Málaga ↗</a
             >
           </p>
-          <div class="mapbox" id="map-c">
-            <button class="loadmap" data-map="map-c" type="button">
-              Mostra tutti i pin
-            </button>
-            <div class="mapcanvas" hidden="" id="canvas-map-c"></div>
-            <div aria-live="polite" class="mapstatus" id="status-map-c"></div>
+          <div class="itinerary" id="map-c">
             <!--routes-map-c-->
           </div>
         </details>
@@ -2882,12 +2838,7 @@
             >Sala Gold: calendario ↗</a
           >
         </p>
-        <div class="mapbox" id="map-wed">
-          <button class="loadmap" data-map="map-wed" type="button">
-            Mostra tutti i pin
-          </button>
-          <div class="mapcanvas" hidden="" id="canvas-map-wed"></div>
-          <div aria-live="polite" class="mapstatus" id="status-map-wed"></div>
+        <div class="itinerary" id="map-wed">
           <!--routes-map-wed-->
         </div>
       </section>
@@ -2899,12 +2850,7 @@
           oppure il treno C1 se l’orario effettivo del volo è compatibile. Non
           ho il vostro orario di decollo, quindi non imposto una partenza.
         </p>
-        <div class="mapbox" id="map-thu">
-          <button class="loadmap" data-map="map-thu" type="button">
-            Mostra tutti i pin
-          </button>
-          <div class="mapcanvas" hidden="" id="canvas-map-thu"></div>
-          <div aria-live="polite" class="mapstatus" id="status-map-thu"></div>
+        <div class="itinerary" id="map-thu">
           <!--routes-map-thu-->
         </div>
       </section>
@@ -3313,8 +3259,6 @@
         </p>
       </footer>
     </main>
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/maps.js"></script>
     <script src="assets/js/images.js"></script>
   </body>
 </html>

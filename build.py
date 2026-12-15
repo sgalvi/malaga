@@ -12,25 +12,26 @@ def read(name):
     return json.loads((root / f"data/{name}.json").read_text(encoding="utf8"))
 
 
-places, maps, routes = map(read, ["places", "maps", "routes"])
+places, routes = map(read, ["places", "routes"])
 modes = {"walking": "A piedi", "transit": "Mezzi pubblici · verifica orari",
          "driving": "Auto o taxi"}
 notes = {
     "map-a": "Per la navetta El Chorro → El Kiosko verifica gli orari sul posto. "
              "Dall’accesso nord segui il percorso ufficiale a senso unico fino "
              "all’uscita sud e torna a piedi alla stazione di El Chorro.",
-    "map-thu": "Scegli il taxi diretto oppure le due tratte per il treno C1. "
+    "map-thu": "Scegli il taxi o i mezzi pubblici. Per il treno cerca la linea C1. "
                "Verifica la prima corsa prima di partire.",
 }
 
 
-def buttons(mode, stops):
+def buttons(mode, stops, google_stops=None):
     start, *via, end = [places[k]["q"] for k in stops]
     google = dict(api=1, origin=start, destination=end, travelmode=mode)
+    google_via = [places[k]["q"] for k in google_stops[1:-1]] if google_stops else via
     apple = dict(source=start, destination=end, mode=mode)
     if via:
-        assert len(via) <= 3 and mode == "walking"
-        google["waypoints"] = "|".join(via)
+        assert len(google_via) <= 9 and mode == "walking"
+        google["waypoints"] = "|".join(google_via)
         apple["waypoint"] = via
     urls = [
         ("google", "Google Maps", "https://www.google.com/maps/dir/?" + urlencode(google)),
@@ -46,22 +47,54 @@ def buttons(mode, stops):
 
 
 page = (root / "src/guide.html").read_text(encoding="utf8")
-assert routes.keys() == maps.keys()
+titles = {
+    "map-mon": "Giro dei tre pub",
+    "map-day": "Dal centro al mare",
+    "map-night": "Tapas, pub e Sala Gold",
+    "map-a": "Caminito del Rey",
+    "map-b": "Nerja e Frigiliana",
+    "map-c": "Passeggiata sul mare",
+    "map-wed": "Tapas, James Joyce e ZZ Pub",
+    "map-thu": "Dall’appartamento all’aeroporto",
+}
+
+
+def card(mode, stops, heading=None, google_stops=None):
+    line = " → ".join(escape(places[k]["n"]) for k in stops)
+    title = heading or modes[mode]
+    return (f'<div class="route-card"><strong>{title}</strong>'
+            f'<small>{line}</small>{buttons(mode, stops, google_stops)}</div>')
+
+
+def group(heading, items):
+    return (f'<details class="legs"><summary>{heading}</summary>'
+            '<div class="route-grid">' + "".join(items) + '</div></details>')
+
+
 for key, legs in routes.items():
-    cards = []
-    previous = None
-    for i, leg in enumerate(legs, 1):
-        mode, *stops = leg.split()
-        if previous and previous != stops[0]:
-            assert (previous, stops[0]) in {("caminito", "chorro"), ("airport", "home")}
-        previous = stops[-1]
-        title = " → ".join(escape(places[k]["n"]) for k in stops)
-        pair = buttons(mode, stops)
-        cards.append(f'<div class="route-card"><strong>{i} · {title}</strong>'
-                     f'<small>{modes[mode]}</small>{pair}</div>')
-    note = f'<p>{notes[key]}</p>' if key in notes else ""
-    grid = '<div class="route-grid">' + "\n".join(cards) + "</div>"
-    page = page.replace(f"<!--routes-{key}-->", note + grid)
+    parts = [leg.split() for leg in legs]
+    cards = [card(mode, stops) for mode, *stops in parts]
+    note = f'<p class="muted">{notes[key]}</p>' if key in notes else ""
+    if key == "map-day":
+        full = [parts[0][1]]
+        for mode, start, *rest in parts:
+            assert mode == "walking" and start == full[-1]
+            full.extend(rest)
+        compact = [k for k in full if k not in ("plaza", "ref")]
+        content = card("walking", full, "A piedi · 13 punti", compact)
+        content += ('<p class="muted">Apple Mappe riceve tutti i 13 punti. '
+                    'Google Maps apre il giro senza le soste in Plaza de la Constitución '
+                    'e al Refectorium. Per includerle o se il browser salta delle tappe, '
+                    'usa i quattro tratti in ordine.</p>')
+        content += group("Tutte le 13 tappe in quattro tratti", cards)
+    elif key in ("map-b", "map-c"):
+        walk = 4 if key == "map-b" else 1
+        content = cards[walk] + group("Trasferimenti di andata e ritorno", cards[:walk] + cards[walk+1:])
+    elif key == "map-a":
+        content = group("Treno, navetta e accesso a piedi", cards)
+    else:
+        content = '<div class="route-grid">' + "".join(cards) + '</div>'
+    page = page.replace(f"<!--routes-{key}-->", f"<h3>{titles[key]}</h3>" + note + content)
 
 extras = []
 for key, place in places.items():
@@ -79,9 +112,6 @@ page = page.replace("<!--extra-places-->", '<details class="transfers">'
                     '<summary>Alloggio e trasporti</summary>' + "\n".join(extras) + '</details>')
 assert "<!--routes-" not in page and "<!--quick-" not in page
 (root / "index.html").write_text(page, encoding="utf8")
-(root / "assets/js/data.js").write_text(
-    "// Generato da build.py\nconst PLACES = " + json.dumps(places, ensure_ascii=False, indent=2)
-    + ";\nconst MAPS = " + json.dumps(maps, indent=2) + ";\n", encoding="utf8")
 with (root / "data/luoghi.csv").open("w", newline="", encoding="utf-8-sig") as file:
     writer = csv.writer(file)
     writer.writerow(["Nome", "Indirizzo"])

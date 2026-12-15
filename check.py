@@ -34,7 +34,9 @@ class Guide(HTMLParser):
             directions.append(urlsplit(url))
 
 
-Guide().feed(Path("index.html").read_text())
+page = Path("index.html").read_text()
+assert not any(k in page for k in ("mapcanvas", "loadmap", "maps.js", "Mostra tutti i pin"))
+Guide().feed(page)
 assert not anchors - ids, anchors - ids
 assert images.count("assets/images/bakkano.jpg") == 2 and len(images) == 58 and all(Path(p).stat().st_size for p in images)
 ElementTree.parse("assets/images/theatro.svg")
@@ -43,7 +45,14 @@ routes = json.loads(Path("data/routes.json").read_text())
 for queries in searches.values():
     assert sorted(queries) == sorted({p["q"] for p in places.values()})
 assert all("poi-" + k in ids for k in places)
-legs = sum(routes.values(), [])
+legs = []
+for key, items in routes.items():
+    if key == "map-day":
+        legs.append("walking home aranda market plaza cat roman alc gib ref beach farola muelle larios")
+    if key in ("map-b", "map-c"):
+        items = sorted(items, key=lambda x: not x.startswith(("walking nerjabus balcon", "walking banos pedre")))
+    legs.extend(items)
+assert legs[0] == "walking home fabrica morris bakkano home"
 assert len(directions) == 2 * len(legs)
 for leg, google, apple in zip(legs, directions[::2], directions[1::2]):
     mode, *keys = leg.split()
@@ -53,6 +62,8 @@ for leg, google, apple in zip(legs, directions[::2], directions[1::2]):
     assert apple.hostname == "maps.apple.com"
     assert g["travelmode"] == a["mode"] == [mode]
     via = g["waypoints"][0].split("|") if "waypoints" in g else []
-    assert g["origin"] + via + g["destination"] == expected
+    google_keys = keys if len(keys) <= 11 else [k for k in keys if k not in ("plaza", "ref")]
+    assert len(via) <= 9
+    assert g["origin"] + via + g["destination"] == [places[k]["q"] for k in google_keys]
     assert a["source"] + a.get("waypoint", []) + a["destination"] == expected
 print(len(images), "immagini,", len(set(images)), "file,", len(legs), "coppie di link")
