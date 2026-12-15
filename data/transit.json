@@ -1,0 +1,249 @@
+{
+  "sources": {
+    "c1": [
+      "Orari C1 · Consorcio",
+      "https://siu.ctmam.ctan.es/es/horarios_lineas_tabla.php?linea=160"
+    ],
+    "pay": [
+      "Tornelli Renfe",
+      "https://www.renfe.com/es/es/promociones/pago-sin-contacto-malaga"
+    ],
+    "air": [
+      "Bus A · Aena",
+      "https://www.aena.es/es/malaga-costa-del-sol/como-llegar/autobus.html"
+    ],
+    "emt": [
+      "Passaggi · EMT Málaga",
+      "https://www.emtmalaga.es/"
+    ],
+    "emtpay": [
+      "Pagamento a bordo · EMT",
+      "https://www.emtmalaga.es/sites/default/files/2022-07/PREGUNTAS%20FRECUENTES%20PAGO%20EMV_1.pdf"
+    ],
+    "train": [
+      "Cerca e compra · Renfe",
+      "https://www.renfe.com/es/es"
+    ],
+    "adif": [
+      "Tabellone El Chorro · Adif",
+      "https://www.adif.es/w/54403-el-chorro-caminito"
+    ],
+    "shuttle": [
+      "Orari e accessi",
+      "https://www.caminitodelrey.info/es/tu-visita/preguntas-frecuentes"
+    ],
+    "book": [
+      "Ingresso e navetta",
+      "https://www.caminitodelrey.info/en/tickets/buy"
+    ],
+    "out": [
+      "Andata · ALSA",
+      "https://www.alsa.es/ruta/malaga-nerja"
+    ],
+    "back": [
+      "Ritorno · ALSA",
+      "https://www.alsa.es/ruta/nerja-malaga"
+    ],
+    "station": [
+      "Partenze · stazione di Málaga",
+      "https://estabus.emtmalaga.es/es/horarios/detalles/86"
+    ],
+    "local": [
+      "Orari e fermate · Comune",
+      "https://frigiliana.es/horario-autobuses/"
+    ],
+    "line": [
+      "Orario feriale del 3",
+      "https://malaga.chat/autobuses-malaga/3"
+    ],
+    "flight": [
+      "Anticipo · Aena",
+      "https://www.aena.es/es/malaga-costa-del-sol/servicios-del-aeropuerto/categorias/zona-de-salidas.html"
+    ]
+  },
+  "trips": {
+    "airport train": {
+      "direction": "Consigliato",
+      "line": "Renfe C1 · verso Málaga Centro Alameda",
+      "path": "Aeropuerto → Málaga María Zambrano",
+      "time": "22:54 → 23:03",
+      "when": "Dopo il volo delle 22:15 seguite «Tren / Cercanías». Se tardate, le corse successive sono alle 23:24, 23:54, 00:24 e 00:54. Da María Zambrano proseguite a piedi per Calle Salitre 19 (10–15 min).",
+      "cost": "Circa 1,80 € a testa · 3,60 € in due",
+      "ticket": "Ai tornelli Cercanías usate una carta contactless a testa. Passate la stessa carta o lo stesso telefono sia entrando sia uscendo. In alternativa alla macchinetta Renfe scegliete «Sencillo», la destinazione e due viaggiatori. Conservate i titoli fino all’uscita.",
+      "verify": "Nella tabella C1 leggete «Vuelta», colonna Aeropuerto. Verificate il binario sul tabellone.",
+      "links": [
+        "c1",
+        "pay"
+      ]
+    },
+    "airport bus": {
+      "direction": "Alternativa alla C1",
+      "line": "EMT A Exprés · verso il centro",
+      "path": "Arrivi T3, piano 0 → Estación de Autobuses",
+      "time": "Ogni 20–30 min circa · attesa maggiore la sera",
+      "when": "Se la C1 è sospesa, controllate il prossimo passaggio appena ritirati i bagagli. Il servizio feriale ordinario dall’aeroporto termina intorno alle 01:15. Dalla stazione bus camminate verso María Zambrano e poi Calle Salitre.",
+      "cost": "4 € a testa · 8 € in due",
+      "ticket": "Salite davanti e chiedete «Dos billetes al centro, por favor». Pagate a bordo con carta o contanti. Conservate i biglietti o la carta usata. Vale la tariffa aeroportuale.",
+      "verify": "Su EMT Málaga selezionate la linea A in partenza da Aeropuerto, direzione Paseo del Parque.",
+      "links": [
+        "emt",
+        "air"
+      ]
+    },
+    "train airport": {
+      "direction": "Volo delle 09:00",
+      "line": "Renfe C1 · verso Fuengirola",
+      "path": "Málaga María Zambrano → Aeropuerto",
+      "time": "06:33 → 06:41",
+      "when": "Per un volo Schengen uscite alle 06:00. Per più margine prendete la corsa 05:58 → 06:06. Per un volo extra Schengen uscite alle 04:50 e prendete la 05:23 → 05:31. All’arrivo seguite «Salidas».",
+      "cost": "Circa 1,80 € a testa · 3,60 € in due",
+      "ticket": "Ai tornelli Cercanías usate una carta contactless a testa. Passate la stessa carta o lo stesso telefono sia entrando sia uscendo. In alternativa alla macchinetta Renfe scegliete «Sencillo», la destinazione e due viaggiatori. Conservate i titoli fino all’uscita.",
+      "verify": "La sera del 23 controllate eventuali variazioni della vigilia. Nella tabella C1 leggete «Ida», colonna María Zambrano.",
+      "links": [
+        "c1",
+        "pay",
+        "flight"
+      ]
+    },
+    "train chorro": {
+      "direction": "Andata · 1 di 2",
+      "line": "Renfe Regional · El Chorro",
+      "path": "Málaga María Zambrano → El Chorro–Caminito del Rey",
+      "time": "09:05 → 10:02 · da confermare",
+      "when": "Uscite alle 08:25. Cercate il diretto 13903 / 38903 e controllate che fermi a El Chorro. Per questo arrivo scegliete un ingresso dalle 12:00.",
+      "cost": "Stima Regional 5–10 € a testa",
+      "ticket": "Su Renfe cercate le due stazioni per il 23 dicembre, scegliete 2 adulti e verificate anche il ritorno. Pagate e salvate i biglietti sul telefono. In alternativa usate la biglietteria di María Zambrano. Mostrate il codice del titolo al controllo. Il pagamento ai tornelli C1 non copre questo viaggio.",
+      "verify": "Verificate la corsa in vendita su Renfe prima di acquistare il Caminito. Il tabellone Adif serve per il giorno stesso.",
+      "links": [
+        "train",
+        "adif"
+      ]
+    },
+    "chorro kiosko": {
+      "direction": "Andata · 2 di 2",
+      "line": "Bus lanzadera · acceso norte",
+      "path": "Stazione El Chorro → El Kiosko",
+      "time": "Dalle 10:05 · prima navetta utile",
+      "when": "Servizio ordinario 07:40–20:00. Chiedete al conducente la fermata per El Kiosko. Calcolate 15–20 min a bordo più l’attesa. Dal lato nord seguite il tunnel illuminato (1,5 km, circa 20 min) o il sentiero dal ristorante (2,7 km, circa 35 min). Arrivate al controllo almeno 30 min prima dello slot.",
+      "cost": "2,50 € a testa · 5 € in due",
+      "ticket": "Aggiungete «Bus lanzadera» all’acquisto dell’ingresso e mostrate la conferma salendo. Se non lo avete aggiunto, pagate direttamente all’autista in contanti. Preparate 5 € per entrambi.",
+      "verify": "Controllate la pagina ufficiale prima di partire. La navetta può non apparire sulle mappe. Il percorso finisce a sud, vicino alla stazione.",
+      "links": [
+        "shuttle",
+        "book"
+      ]
+    },
+    "chorro train": {
+      "direction": "Ritorno",
+      "line": "Renfe · verso Málaga María Zambrano",
+      "path": "El Chorro–Caminito del Rey → Málaga María Zambrano",
+      "time": "16:39 → 17:32 · da confermare",
+      "when": "Dall’uscita sud tornate a piedi alla stazione entro le 16:15. Cercate l’Intercity 10412. Se la corsa non è in vendita per questa tratta il 23, scegliete un altro ritorno compatibile o il tour con transfer prima di prenotare la visita.",
+      "cost": "Prezzo Intercity da verificare su Renfe",
+      "ticket": "Acquistate anche il ritorno prima di partire. Su Renfe selezionate El Chorro → Málaga María Zambrano, 23 dicembre, 2 adulti. Salvate il codice di ritorno per il controllo. Il biglietto Regional dell’andata non vale sull’Intercity.",
+      "verify": "Controllate sul sito Renfe che si possa acquistare la tratta. Il giorno stesso verificate orario e binario su Adif.",
+      "links": [
+        "train",
+        "adif"
+      ]
+    },
+    "bus nerjabus": {
+      "direction": "Andata · 1 di 2",
+      "line": "ALSA · verso Nerja",
+      "path": "Málaga Estación de Autobuses → Nerja, Av. de Pescia",
+      "time": "08:30 → 10:00 · orario ordinario",
+      "when": "Uscite alle 08:00 per raggiungere a piedi Paseo de los Tilos. Controllate il binario sul tabellone. Con il bus delle 09:15 → 10:25 puntate alla coincidenza delle 11:30.",
+      "cost": "5,48 € a testa indicativi · 10,96 € in due",
+      "ticket": "Su ALSA scegliete «Malaga Bus St.» e «Nerja», 23 dicembre, 2 adulti. Selezionate anche il ritorno e salvate i biglietti. In alternativa usate la biglietteria ALSA o il distributore in stazione. Mostrate biglietto digitale e documento salendo.",
+      "verify": "Controllate su ALSA la corsa del 23. Evitate la partenza dal porto e la destinazione Nerja Cuevas.",
+      "links": [
+        "out",
+        "station"
+      ]
+    },
+    "nerjabus frigi": {
+      "direction": "Andata · 2 di 2",
+      "line": "Grupo Verano Azul · verso Frigiliana",
+      "path": "Nerja, Av. de Pescia → Frigiliana, fermata del borgo",
+      "time": "10:30 → circa 10:50",
+      "when": "Lasciate 30 min per cambiare a Nerja. Altre partenze feriali alle 11:30 e 12:30. Se arrivate ancora più tardi valutate di restare a Nerja.",
+      "cost": "Stima 1,25–2,50 € a testa",
+      "ticket": "Comprate a bordo dall’autista. Chiedete «Dos a Frigiliana, por favor». Portate monete o banconote piccole e conservate il biglietto. Il titolo ALSA non vale su questo bus.",
+      "verify": "Sul sito del Comune leggete «De Nerja a Frigiliana», lunedì–sabato. La tariffa del nuovo gestore va confermata a bordo.",
+      "links": [
+        "local"
+      ],
+      "points": [
+        "36.7511362,-3.8774723",
+        "36.7910309,-3.894944"
+      ]
+    },
+    "frigi nerjabus": {
+      "direction": "Ritorno · 1 di 2",
+      "line": "Grupo Verano Azul · verso Nerja",
+      "path": "Frigiliana, fermata del borgo → Nerja, Av. de Pescia",
+      "time": "14:00 → circa 14:20",
+      "when": "Per pranzare con calma prendete il bus delle 15:20. Alternativa alle 16:00. A Nerja proseguite a piedi verso il Balcón de Europa.",
+      "cost": "Stima 1,25–2,50 € a testa",
+      "ticket": "Alla salita comprate due nuovi biglietti dall’autista. Chiedete «Dos a Nerja, por favor». Tenete pronti contanti in piccolo taglio e conservate i titoli.",
+      "verify": "Controllate la tabella «De Frigiliana a Nerja», lunedì–sabato. Il Comune indica anche la posizione della fermata.",
+      "links": [
+        "local"
+      ],
+      "points": [
+        "36.7910309,-3.894944",
+        "36.7511362,-3.8774723"
+      ]
+    },
+    "nerjabus bus": {
+      "direction": "Ritorno · 2 di 2",
+      "line": "ALSA · verso Málaga Estación de Autobuses",
+      "path": "Nerja, Av. de Pescia → Málaga, Paseo de los Tilos",
+      "time": "18:00–19:00 · fascia consigliata",
+      "when": "Scegliete prima della partenza una corsa disponibile in questa fascia. Calcolate circa 70–90 min di viaggio. Lasciate il Balcón de Europa almeno 30 min prima della partenza effettiva.",
+      "cost": "Stima 5–7 € a testa",
+      "ticket": "Se avete già comprato l’A/R aprite il biglietto di ritorno. Altrimenti compratelo sul sito o nell’app ALSA scegliendo Nerja → Málaga stazione, 23 dicembre, 2 adulti. Mostrate il codice e il documento all’autista.",
+      "verify": "Su ALSA verificate l’orario esatto del 23 e l’arrivo alla stazione anziché al porto.",
+      "links": [
+        "back"
+      ]
+    },
+    "home banos": {
+      "direction": "Andata",
+      "line": "EMT 3 · verso El Palo",
+      "path": "Salitre – Jacinto Verdaguer (368) → Bolivia – Baños del Carmen (1111)",
+      "time": "11:00 · arrivo consigliato alla fermata",
+      "when": "Prendete il primo 3 verso El Palo. In tarda mattinata considerate circa 10–15 min di attesa e 20 min a bordo. Anche Salitre – Pasillo del Matadero (364) va bene.",
+      "cost": "Circa 1,50 € a testa · 3 € in due",
+      "ticket": "Salite davanti. Alla validatrice avvicinate una Visa o Mastercard contactless una volta per persona, aspettando la conferma tra i due passaggi. Potete usare la stessa carta. Conservatela per il controllo.",
+      "verify": "Nell’app EMT Málaga cercate la fermata 368 o 364. Sul display cercate il 3 verso El Palo e premete «Stop» prima di Baños del Carmen.",
+      "links": [
+        "emt",
+        "emtpay"
+      ],
+      "points": [
+        "Salitre - Jacinto Verdaguer, Málaga, España",
+        "Bolivia - Baños del Carmen, Málaga, España"
+      ]
+    },
+    "tintero home": {
+      "direction": "Ritorno",
+      "line": "EMT 3 · verso Puerta Blanca",
+      "path": "Ctra. de Olías – El Palo (1151) → Cuarteles – Perchel (306)",
+      "time": "17:05, 17:16 o 17:27 · orario feriale",
+      "when": "Da El Tintero raggiungete a piedi il capolinea entro le 16:55. Calcolate 25–35 min sul bus. Da Cuarteles tornate a piedi in Calle Salitre.",
+      "cost": "Circa 1,50 € a testa · 3 € in due",
+      "ticket": "Serve un nuovo biglietto per ciascuno. Salite davanti. Alla validatrice avvicinate una Visa o Mastercard contactless una volta per persona, aspettando la conferma tra i due passaggi. Potete usare la stessa carta. Conservatela per il controllo.",
+      "verify": "Nell’app EMT Málaga cercate la fermata 1151 e verificate la prossima partenza per Puerta Blanca.",
+      "links": [
+        "emt",
+        "line",
+        "emtpay"
+      ],
+      "points": [
+        "Ctra. de Olías - El Palo, Málaga, España",
+        "Cuarteles - Perchel, Málaga, España"
+      ]
+    }
+  }
+}

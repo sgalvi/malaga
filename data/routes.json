@@ -1,6 +1,7 @@
 {
   "map-arrival": [
-    "transit airport home"
+    "transit airport train",
+    "transit airport bus"
   ],
   "map-mon": [
     "walking home fabrica morris bakkano home"
@@ -40,6 +41,6 @@
     "walking home orellana joyce zz home"
   ],
   "map-thu": [
-    "transit home airport"
+    "transit train airport"
   ]
 }

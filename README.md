@@ -23,3 +23,7 @@ Dalla cartella del progetto con Python 3.9 o successivo esegui `python3 build.py
 ## Bolt e Uber
 
 Le schede dei trasferimenti leggono latitudine e longitudine da `ride` e l’indirizzo da `ride_address` oppure `q` in data/places.json. Per Uber si usa il [link universale](https://developer.uber.com/docs/riders/ride-requests/tutorials/deep-links/introduction). Per Bolt si usa uno [schema iOS non ufficiale](https://gist.github.com/byshako-dev/a1af801af5b019386d048ddf3c0d8197). Controllare sulle app destinazione, luogo di incontro e prezzo. Il pulsante di copia supporta anche la selezione manuale se il browser blocca gli appunti.
+
+## Mezzi pubblici
+
+Ogni tratta transit di data/routes.json ha una scheda in data/transit.json, identificata dalle chiavi di partenza e arrivo. In trips si aggiornano orari, direzione, prezzo, istruzioni di pagamento e verifiche. La proprietà points indica le fermate effettive quando differiscono dai luoghi della visita. In sources si mantengono i link ai gestori. Gli orari sono statici e vanno verificati per il giorno del viaggio. Il controllo segnala le schede mancanti e confronta le destinazioni di entrambe le app.

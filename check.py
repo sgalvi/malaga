@@ -66,17 +66,31 @@ assert day.count('class="itinerary"') == 2
 assert day.index('id="poi-gib"') < day.index('Itinerario mattina') < day.index('>Pranzo<')
 assert day.index('id="poi-larios"') < day.index('Itinerario pomeriggio')
 assert routes["map-morning"][0].endswith(" gib") and routes["map-afternoon"][0].startswith("walking gib ")
-legs = []
-for key, items in routes.items():
-    if key in ("map-b", "map-c"):
-        items = sorted(items, key=lambda x: not x.startswith(("walking nerjabus balcon", "walking banos pedre")))
-    legs.extend(items)
-assert routes["map-arrival"] == ["transit airport home"]
+transit = json.loads(Path("data/transit.json").read_text())
+legs = [leg for items in routes.values() for leg in items]
+trips = [leg.removeprefix("transit ") for leg in legs if leg.startswith("transit ")]
+assert len(trips) == 12 and set(trips) == set(transit["trips"])
+assert page.count('class="ticket"') == len(trips)
+assert "Mezzi pubblici · verifica orari" not in page
+for key in trips:
+    trip = transit["trips"][key]
+    assert all(trip[f] for f in ("line", "path", "time", "when", "cost", "ticket", "verify", "links"))
+    assert page.count(f'data-trip="{key}"') == 1
+    card = page.split(f'data-trip="{key}"')[1].split("</article>")[0]
+    assert trip["ticket"] in card and trip["time"] in card
+    for link in trip["links"]:
+        url = transit["sources"][link][1]
+        assert url.startswith("https://") and url in card
+assert routes["map-arrival"] == ["transit airport train", "transit airport bus"]
+assert routes["map-thu"] == ["transit train airport"]
+print(len(trips), "schede mezzi pubblici con istruzioni e fonti")
 assert routes["map-mon"][0] == "walking home fabrica morris bakkano home"
 assert len(directions) == 2 * len(legs)
 for leg, google, apple in zip(legs, directions[::2], directions[1::2]):
     mode, *keys = leg.split()
     expected = [places[k]["q"] for k in keys]
+    if mode == "transit":
+        expected = transit["trips"][" ".join(keys)].get("points", expected)
     g, a = parse_qs(google.query), parse_qs(apple.query)
     assert google.hostname == "www.google.com" and g["api"] == ["1"]
     assert apple.hostname == "maps.apple.com"

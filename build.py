@@ -13,15 +13,16 @@ def read(name):
 
 
 places, routes = map(read, ["places", "routes"])
-modes = {"walking": "A piedi", "transit": "Mezzi pubblici · verifica orari"}
+transit = read("transit")
 notes = {
-    "map-a": "Sul sentiero seguite la segnaletica ufficiale. La navetta locale può non comparire nelle app.",
-    "map-c": "Per i bus selezionate la linea 3. Gli orari proposti dalle app dipendono dall’ora di partenza.",
+    "map-a": "Controllate prima il treno di ritorno. Per un ingresso alle 12:00 dovete essere al controllo nord entro le 11:30. Se il rientro non è disponibile, valutate il tour con transfer.",
+    "map-b": "Comprate insieme i due viaggi ALSA. Il bus locale per il borgo si paga a parte sia all’andata sia al ritorno.",
+    "map-c": "Linea 3 in entrambe le direzioni. Comprate il biglietto a bordo a ogni salita. Totale per due persone A/R circa 6 €.",
 }
 
 
-def buttons(mode, stops):
-    start, *via, end = [places[k]["q"] for k in stops]
+def buttons(mode, stops, points=None):
+    start, *via, end = points or [places[k]["q"] for k in stops]
     google = dict(api=1, origin=start, destination=end, travelmode=mode)
     apple = dict(source=start, destination=end, mode=mode)
     if via:
@@ -57,15 +58,27 @@ titles = {
 
 
 def card(mode, stops):
-    line = " → ".join(escape(places[k]["n"]) for k in stops)
-    title = modes[mode]
-    return (f'<div class="route-card"><strong>{title}</strong>'
-            f'<small>{line}</small>{buttons(mode, stops)}</div>')
-
-
-def group(heading, items):
-    return (f'<details class="legs"><summary>{heading}</summary>'
-            '<div class="route-grid">' + "".join(items) + '</div></details>')
+    if mode == "walking":
+        line = " → ".join(escape(places[k]["n"]) for k in stops)
+        return (f'<div class="route-card"><strong>A piedi</strong>'
+                f'<small>{line}</small>{buttons(mode, stops)}</div>')
+    key = " ".join(stops)
+    trip = transit["trips"][key]
+    links = []
+    for source in trip["links"]:
+        label, url = transit["sources"][source]
+        links.append(f'<a class="ext" href="{escape(url)}" target="_blank" '
+                     f'rel="noopener">{escape(label)} ↗</a>')
+    t = {field: escape(value) for field, value in trip.items() if isinstance(value, str)}
+    return f"""<article class="route-card transit" data-trip="{key}">
+      <span class="kicker">{t['direction']}</span>
+      <h4>{t['line']}</h4>
+      <strong>{t['path']}</strong>
+      <p class="departure">{t['time']}</p><p>{t['when']}</p>
+      <div class="ticket"><strong>Biglietto · {t['cost']}</strong><p>{t['ticket']}</p></div>
+      <p><strong>Dove verificare</strong> · {t['verify']}</p>
+      <div>{' '.join(links)}</div>{buttons(mode, stops, trip.get('points'))}
+    </article>"""
 
 
 rides = {
@@ -100,20 +113,15 @@ for key, legs in routes.items():
     parts = [leg.split() for leg in legs]
     cards = [card(mode, stops) for mode, *stops in parts]
     note = f'<p class="muted">{notes[key]}</p>' if key in notes else ""
-    if key in ("map-b", "map-c"):
-        walk = 4 if key == "map-b" else 1
-        content = cards[walk] + group("Trasferimenti di andata e ritorno", cards[:walk] + cards[walk+1:])
-    elif key == "map-a":
-        content = group("Treno, navetta e accesso a piedi", cards)
-    else:
-        content = '<div class="route-grid">' + "".join(cards) + '</div>'
+    layout = "journey" if key in rides else "route-grid"
+    content = f'<div class="{layout}">' + "".join(cards) + '</div>'
     if key in rides:
         options = "".join(ride_card(k, label) for k, label in rides[key])
-        content += ('<div class="ride-options"><strong>In auto · Bolt o Uber</strong>'
+        content += ('<details class="ride-options"><summary>In auto · Bolt o Uber</summary>'
                     '<p>Partenza dalla posizione attuale. Controllate destinazione e prezzo '
                     'prima di confermare. Se Bolt non si apre o perde la destinazione, '
                     'copiate l’indirizzo e incollatelo nell’app.</p>'
-                    f'<div class="route-grid">{options}</div></div>')
+                    f'<div class="route-grid">{options}</div></details>')
     page = page.replace(f"<!--routes-{key}-->", (f"<h3>{titles[key]}</h3>" if key != "map-arrival" else "") + note + content)
 
 extras = []
