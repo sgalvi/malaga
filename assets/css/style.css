@@ -709,3 +709,31 @@ section[id],
   cursor: pointer;
   font-weight: 700;
 }
+
+.ride-options {
+  border-top: 1px solid #c5d6cd;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.ride-options p {
+  font-size: 0.88rem;
+  margin: 5px 0 12px;
+}
+.ride .bolt {
+  background: #126145;
+  color: white;
+}
+.ride .uber {
+  background: #171717;
+  color: white;
+}
+.ride .copy-address {
+  cursor: pointer;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #15574b;
+  font: inherit;
+  font-size: 0.86rem;
+  text-decoration: underline;
+}

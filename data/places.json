@@ -7,7 +7,11 @@
     "d": "La vostra base tra Perchel e Soho.",
     "b": "",
     "im": "",
-    "credit": ""
+    "credit": "",
+    "ride": [
+      36.71306,
+      -4.42757
+    ]
   },
   "fabrica": {
     "id": "fabrica",
@@ -297,7 +301,11 @@
     "d": "Caffè e bocadillo vicino all’accesso nord. Da qui occorre camminare fino al controllo biglietti.",
     "b": "",
     "im": "",
-    "credit": ""
+    "credit": "",
+    "ride": [
+      36.93174,
+      -4.80205
+    ]
   },
   "caminito": {
     "id": "caminito",
@@ -327,7 +335,12 @@
     "d": "Coincidenza con il bus locale per Frigiliana.",
     "b": "",
     "im": "",
-    "credit": ""
+    "credit": "",
+    "ride": [
+      36.75124,
+      -3.87754
+    ],
+    "ride_address": "Estación de Autobuses, Avenida de Pescia, Nerja, España"
   },
   "frigi": {
     "id": "frigi",
@@ -337,7 +350,12 @@
     "d": "Borgo bianco tra colline, vicoli e terrazze panoramiche.",
     "b": "",
     "im": "https://www.nextleveloftravel.com/data/blog/7990/frigiliana-village-near-nerja-spain-40.jpg",
-    "credit": "Next Level of Travel"
+    "credit": "Next Level of Travel",
+    "ride": [
+      36.7901,
+      -3.89561
+    ],
+    "ride_address": "Hotel Villa Frigiliana, Calle San Sebastián 1, Frigiliana, España"
   },
   "bodega": {
     "id": "bodega",
@@ -397,7 +415,11 @@
     "d": "Inizio della passeggiata sulla costa orientale.",
     "b": "",
     "im": "",
-    "credit": ""
+    "credit": "",
+    "ride": [
+      36.720983,
+      -4.381495
+    ]
   },
   "pedre": {
     "id": "pedre",
@@ -494,9 +516,14 @@
     "n": "Aeroporto AGP",
     "q": "Aeropuerto de Málaga Costa del Sol, Málaga, España",
     "t": "transport",
-    "d": "Taxi prenotato o treno C1 se compatibile con il volo.",
+    "d": "C1, Bolt o Uber verso le partenze.",
     "b": "",
     "im": "",
-    "credit": ""
+    "credit": "",
+    "ride": [
+      36.675653,
+      -4.490974
+    ],
+    "ride_address": "Aeropuerto de Málaga-Costa del Sol, Salidas, AGP, España"
   }
 }

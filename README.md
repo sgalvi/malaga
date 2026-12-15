@@ -19,3 +19,7 @@ Dalla cartella del progetto con Python 3.9 o successivo esegui `python3 build.py
 - [x] Generare percorsi e collegamenti rapidi per entrambe le app. Martedì i due itinerari a piedi si raccordano al Castillo de Gibralfaro. Entrambe le app ricevono le stesse tappe. Ogni trasferimento con mezzi ha un link separato.
 - [ ] Sostituire l'illustrazione del Theatro con una foto verificata. Fonte originaria non scaricabile durante la revisione [Citas en la web](https://citasenlaweb.com/wp-content/uploads/2021/11/theatro-club-en-m%C3%A1laga.jpg).
 - [ ] Provare su iPhone e Android le destinazioni effettive e le soste, soprattutto la salita a Gibralfaro. Verificare navetta del Caminito, bus per Frigiliana e prima C1 del 24 con i gestori. La guida non garantisce coincidenze.
+
+## Bolt e Uber
+
+Le schede dei trasferimenti leggono latitudine e longitudine da `ride` e l’indirizzo da `ride_address` oppure `q` in data/places.json. Per Uber si usa il [link universale](https://developer.uber.com/docs/riders/ride-requests/tutorials/deep-links/introduction). Per Bolt si usa uno [schema iOS non ufficiale](https://gist.github.com/byshako-dev/a1af801af5b019386d048ddf3c0d8197). Controllare sulle app destinazione, luogo di incontro e prezzo. Il pulsante di copia supporta anche la selezione manuale se il browser blocca gli appunti.

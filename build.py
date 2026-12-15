@@ -13,8 +13,7 @@ def read(name):
 
 
 places, routes = map(read, ["places", "routes"])
-modes = {"walking": "A piedi", "transit": "Mezzi pubblici · verifica orari",
-         "driving": "Auto o taxi"}
+modes = {"walking": "A piedi", "transit": "Mezzi pubblici · verifica orari"}
 notes = {
     "map-a": "Sul sentiero seguite la segnaletica ufficiale. La navetta locale può non comparire nelle app.",
     "map-c": "Per i bus selezionate la linea 3. Gli orari proposti dalle app dipendono dall’ora di partenza.",
@@ -69,6 +68,34 @@ def group(heading, items):
             '<div class="route-grid">' + "".join(items) + '</div></details>')
 
 
+rides = {
+    "map-arrival": [("home", "Calle Salitre 19")],
+    "map-a": [("kiosko", "El Kiosko · accesso nord"), ("home", "Rientro a Málaga")],
+    "map-b": [("nerjabus", "Nerja · stazione bus"), ("frigi", "Frigiliana · ingresso al borgo"),
+              ("home", "Rientro a Málaga")],
+    "map-c": [("banos", "Baños del Carmen"), ("home", "Rientro a Málaga")],
+    "map-thu": [("airport", "AGP · partenze")],
+}
+
+
+def ride_card(key, title):
+    place = places[key]
+    lat, lon = place["ride"]
+    address = place.get("ride_address", place["q"])
+    bolt = "taxify://action/bookaride?" + urlencode({
+        "pickup": "my_location", "dropoff_latitude": lat, "dropoff_longitude": lon,
+        "dropoff_title": address}, quote_via=quote)
+    drop = dict(latitude=lat, longitude=lon, addressLine1=address)
+    uber = "https://m.uber.com/looking?" + urlencode({
+        "drop[0]": json.dumps(drop, ensure_ascii=False)}, quote_via=quote)
+    return (f'<div class="route-card ride"><strong>{escape(title)}</strong>'
+            f'<small>{escape(address)}</small><div class="app-pair">'
+            f'<a class="app-btn bolt" href="{escape(bolt)}">Bolt</a>'
+            f'<a class="app-btn uber" href="{escape(uber)}">Uber</a></div>'
+            '<button type="button" class="copy-address" aria-live="polite" hidden>'
+            'Copia indirizzo</button></div>')
+
+
 for key, legs in routes.items():
     parts = [leg.split() for leg in legs]
     cards = [card(mode, stops) for mode, *stops in parts]
@@ -80,6 +107,13 @@ for key, legs in routes.items():
         content = group("Treno, navetta e accesso a piedi", cards)
     else:
         content = '<div class="route-grid">' + "".join(cards) + '</div>'
+    if key in rides:
+        options = "".join(ride_card(k, label) for k, label in rides[key])
+        content += ('<div class="ride-options"><strong>In auto · Bolt o Uber</strong>'
+                    '<p>Partenza dalla posizione attuale. Controllate destinazione e prezzo '
+                    'prima di confermare. Se Bolt non si apre o perde la destinazione, '
+                    'copiate l’indirizzo e incollatelo nell’app.</p>'
+                    f'<div class="route-grid">{options}</div></div>')
     page = page.replace(f"<!--routes-{key}-->", (f"<h3>{titles[key]}</h3>" if key != "map-arrival" else "") + note + content)
 
 extras = []

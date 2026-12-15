@@ -8,6 +8,7 @@ from xml.etree import ElementTree
 ids, anchors, images, directions = set(), set(), [], []
 
 
+rides = []
 searches = {"www.google.com": [], "maps.apple.com": []}
 
 
@@ -25,6 +26,8 @@ class Guide(HTMLParser):
             return
         if url.startswith("#"):
             anchors.add(url[1:])
+        elif url.startswith(("taxify://", "https://m.uber.com/")):
+            rides.append(urlsplit(url))
         elif not urlsplit(url).scheme:
             assert Path(url).is_file(), url
         elif (urlsplit(url).hostname, urlsplit(url).path) in (("www.google.com", "/maps/search/"), ("maps.apple.com", "/search")):
@@ -42,6 +45,19 @@ assert images.count("assets/images/bakkano.jpg") == 2 and len(images) == 58 and 
 ElementTree.parse("assets/images/theatro.svg")
 places = json.loads(Path("data/places.json").read_text())
 routes = json.loads(Path("data/routes.json").read_text())
+destinations = ["home", "kiosko", "home", "nerjabus", "frigi", "home", "banos", "home", "airport"]
+assert len(rides) == len(destinations) * 2 == page.count('class="copy-address"') * 2
+for key, bolt, uber in zip(destinations, rides[::2], rides[1::2]):
+    place = places[key]
+    assert (bolt.netloc, bolt.path) == ("action", "/bookaride")
+    assert uber.path == "/looking"
+    b = parse_qs(bolt.query)
+    u = json.loads(parse_qs(uber.query)["drop[0]"][0])
+    assert b["pickup"] == ["my_location"]
+    assert b["dropoff_title"][0] == u["addressLine1"] == place.get("ride_address", place["q"])
+    for axis, coord in zip(("latitude", "longitude"), place["ride"]):
+        assert float(b["dropoff_" + axis][0]) == u[axis] == coord
+print(len(destinations), "destinazioni Bolt e Uber verificate")
 for queries in searches.values():
     assert sorted(queries) == sorted({p["q"] for p in places.values()})
 assert all("poi-" + k in ids for k in places)
@@ -55,7 +71,7 @@ for key, items in routes.items():
     if key in ("map-b", "map-c"):
         items = sorted(items, key=lambda x: not x.startswith(("walking nerjabus balcon", "walking banos pedre")))
     legs.extend(items)
-assert routes["map-arrival"] == ["transit airport home", "driving airport home"]
+assert routes["map-arrival"] == ["transit airport home"]
 assert routes["map-mon"][0] == "walking home fabrica morris bakkano home"
 assert len(directions) == 2 * len(legs)
 for leg, google, apple in zip(legs, directions[::2], directions[1::2]):
