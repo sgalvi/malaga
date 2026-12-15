@@ -55,7 +55,8 @@ for key, items in routes.items():
     if key in ("map-b", "map-c"):
         items = sorted(items, key=lambda x: not x.startswith(("walking nerjabus balcon", "walking banos pedre")))
     legs.extend(items)
-assert legs[0] == "walking home fabrica morris bakkano home"
+assert routes["map-arrival"] == ["transit airport home", "driving airport home"]
+assert routes["map-mon"][0] == "walking home fabrica morris bakkano home"
 assert len(directions) == 2 * len(legs)
 for leg, google, apple in zip(legs, directions[::2], directions[1::2]):
     mode, *keys = leg.split()

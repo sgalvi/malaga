@@ -16,11 +16,8 @@ places, routes = map(read, ["places", "routes"])
 modes = {"walking": "A piedi", "transit": "Mezzi pubblici · verifica orari",
          "driving": "Auto o taxi"}
 notes = {
-    "map-a": "Per la navetta El Chorro → El Kiosko verifica gli orari sul posto. "
-             "Dall’accesso nord segui il percorso ufficiale a senso unico fino "
-             "all’uscita sud e torna a piedi alla stazione di El Chorro.",
-    "map-thu": "Scegli il taxi o i mezzi pubblici. Per il treno cerca la linea C1. "
-               "Verifica la prima corsa prima di partire.",
+    "map-a": "Sul sentiero seguite la segnaletica ufficiale. La navetta locale può non comparire nelle app.",
+    "map-c": "Per i bus selezionate la linea 3. Gli orari proposti dalle app dipendono dall’ora di partenza.",
 }
 
 
@@ -47,6 +44,7 @@ def buttons(mode, stops):
 
 page = (root / "src/guide.html").read_text(encoding="utf8")
 titles = {
+    "map-arrival": "Arrivo",
     "map-mon": "Giro dei tre pub",
     "map-morning": "Itinerario mattina",
     "map-afternoon": "Itinerario pomeriggio",
@@ -82,7 +80,7 @@ for key, legs in routes.items():
         content = group("Treno, navetta e accesso a piedi", cards)
     else:
         content = '<div class="route-grid">' + "".join(cards) + '</div>'
-    page = page.replace(f"<!--routes-{key}-->", f"<h3>{titles[key]}</h3>" + note + content)
+    page = page.replace(f"<!--routes-{key}-->", (f"<h3>{titles[key]}</h3>" if key != "map-arrival" else "") + note + content)
 
 extras = []
 for key, place in places.items():
